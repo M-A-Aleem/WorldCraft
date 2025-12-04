@@ -1,0 +1,42 @@
+{
+    "version": 2,
+    "builds": [
+        {
+            "src": "package.json",
+            "use": "@vercel/static-build",
+            "config": {
+                "distDir": "dist"
+            }
+        }
+    ],
+    "routes": [
+        {
+            "src": "/api/checkout",
+            "dest": "/api/checkout.ts"
+        },
+        {
+            "src": "/api/webhook",
+            "dest": "/api/webhook.ts"
+        },
+        {
+            "handle": "filesystem"
+        },
+        {
+            "src": "/(.*)",
+            "dest": "/index.html"
+        }
+    ],
+    "env": {
+        "VITE_SUPABASE_URL": "@vite_supabase_url",
+        "VITE_SUPABASE_ANON_KEY": "@vite_supabase_anon_key",
+        "SUPABASE_SERVICE_ROLE_KEY": "@supabase_service_role_key",
+        "VITE_STRIPE_PUBLISHABLE_KEY": "@vite_stripe_publishable_key",
+        "STRIPE_SECRET_KEY": "@stripe_secret_key",
+        "STRIPE_WEBHOOK_SECRET": "@stripe_webhook_secret",
+        "VITE_STRIPE_PRICE_STARTER": "@vite_stripe_price_starter",
+        "VITE_STRIPE_PRICE_PRO": "@vite_stripe_price_pro",
+        "VITE_STRIPE_PRICE_UNLIMITED": "@vite_stripe_price_unlimited",
+        "VITE_GEMINI_API_KEY": "@vite_gemini_api_key",
+        "VITE_APP_URL": "@vite_app_url"
+    }
+}
